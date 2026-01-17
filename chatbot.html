@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Chatbot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .chatbox {
+            width: 320px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: #111;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .messages {
+            padding: 10px;
+            height: 250px;
+            overflow-y: auto;
+            font-size: 14px;
+        }
+
+        .user {
+            text-align: right;
+            margin: 5px 0;
+            color: blue;
+        }
+
+        .bot {
+            text-align: left;
+            margin: 5px 0;
+            color: green;
+        }
+
+        .input-area {
+            display: flex;
+            border-top: 1px solid #ccc;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            padding: 10px;
+            border: none;
+            background: #111;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chatbox">
+    <div class="header">AI Assistant</div>
+    <div class="messages" id="messages"></div>
+    <div class="input-area">
+        <input type="text" id="input" placeholder="Type a message...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+    function sendMessage() {
+        const input = document.getElementById("input");
+        const message = input.value.trim();
+        if (message === "") return;
+
+        addMessage("You", message, "user");
+        input.value = "";
+
+        setTimeout(() => {
+            const reply = botReply(message);
+            addMessage("Bot", reply, "bot");
+        }, 500);
+    }
+
+    function addMessage(sender, text, className) {
+        const messages = document.getElementById("messages");
+        const div = document.createElement("div");
+        div.className = className;
+        div.textContent = sender + ": " + text;
+        messages.appendChild(div);
+        messages.scrollTop = messages.scrollHeight;
+    }
+
+    function botReply(message) {
+        message = message.toLowerCase();
+
+        if (message.includes("hello") || message.includes("hi")) {
+            return "Hello! How can I help you?";
+        }
+
+        if (message.includes("price")) {
+            return "Our prices start from $50. Contact us for details.";
+        }
+
+        if (message.includes("hours")) {
+            return "We are open Monday to Saturday, 8am to 6pm.";
+        }
+
+        if (message.includes("location")) {
+            return "We are located at 123 Main Street.";
+        }
+
+        if (message.includes("bye")) {
+            return "Goodbye! Have a great day.";
+        }
+
+        return "Sorry, I didn’t understand that. Can you rephrase?";
+    }
+</script>
+
+</body>
+</html>
